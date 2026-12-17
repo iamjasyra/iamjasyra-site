@@ -1,7 +1,8 @@
 /* IAMJASYRA Ebooks & Guides page
    Loaded by the Kajabi snippets. Content (prices, links, copy, images) lives in products.json.
-   Kajabi placeholders: <div class="jx-eb" data-eb-part="header|bundle|ebook|free"></div>
-   Links: /ebooks#bundles, #ebooks, #free-guides jump to a section; /ebooks#<product id> opens its details. */
+   Kajabi: one block with <div class="jx-eb" data-eb-part="all"></div> (whole page, with filter tabs),
+   or separate blocks with data-eb-part="header|bundle|ebook|free".
+   Links: /ebooks#bundles, #ebooks, #free-guides show that section; /ebooks#<product id> opens its details. */
 (function(){
 var me=document.currentScript||document.querySelector('script[src*="ebooks.js"]');
 var BASE=me?me.src.replace(/[^\/]*$/,''):'';
@@ -38,19 +39,35 @@ function render(D){
   }
 
   var H=D.header||{}, secs=D.sections||[];
+  function headHTML(tabs){
+    return '<header class="eb-head"><p class="eb-kicker">'+esc(H.kicker)+'</p><h1>'+esc(H.title)+'</h1><p class="eb-intro">'+esc(H.intro)+'</p>'+(tabs?'':
+      '<nav class="eb-tabs" aria-label="Jump to a section">'+secs.map(function(s){return '<a href="#'+esc(s.anchor)+'">'+esc(s.title)+'</a>'}).join('')+'</nav>')+'</header>';
+  }
+  function secHTML(s,withId){
+    return '<section class="eb-sec" data-sec="'+esc(s.type)+'"'+(withId?' id="'+esc(s.anchor)+'"':'')+'><h2>'+esc(s.title)+'</h2><p class="eb-sec-sub">'+esc(s.sub)+'</p><div class="eb-grid">'+
+      P.filter(function(p){return p.type===s.type}).map(card).join('')+'</div></section>';
+  }
+  function footHTML(){return D.contactEmail?'<p class="eb-foot">Questions about an order? Email <a href="mailto:'+esc(D.contactEmail)+'">'+esc(D.contactEmail)+'</a></p>':''}
   document.querySelectorAll('.jx-eb[data-eb-part]').forEach(function(el){
     var part=el.getAttribute('data-eb-part');
-    if(part==='header'){
-      el.innerHTML='<header class="eb-head"><p class="eb-kicker">'+esc(H.kicker)+'</p><h1>'+esc(H.title)+'</h1><p class="eb-intro">'+esc(H.intro)+'</p>'+
-        '<nav class="eb-tabs" aria-label="Jump to a section">'+secs.map(function(s){return '<a href="#'+esc(s.anchor)+'">'+esc(s.title)+'</a>'}).join('')+'</nav></header>';
+    if(part==='all'){
+      el.innerHTML=headHTML(true)+
+        '<nav class="eb-tabs eb-filter" role="tablist" aria-label="Filter guides"><button role="tab" data-eb-show="all" aria-selected="true">All</button>'+
+        secs.map(function(s){return '<button role="tab" data-eb-show="'+esc(s.anchor)+'" aria-selected="false">'+esc(s.title)+'</button>'}).join('')+'</nav>'+
+        secs.map(function(s){return secHTML(s,true)}).join('')+footHTML();
+      var btns=el.querySelectorAll('[data-eb-show]');
+      var show=function(k){
+        btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-eb-show')===k)});
+        secs.forEach(function(s){var x=el.querySelector('#'+s.anchor); if(x) x.hidden=!(k==='all'||k===s.anchor)});
+      };
+      btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-eb-show'));var t=el.querySelector('.eb-filter');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView()})});
+      el.__ebShow=show;
       return;
     }
+    if(part==='header'){ el.innerHTML=headHTML(false); return; }
     var s=secs.filter(function(x){return x.type===part})[0]; if(!s) return;
     if(!el.id) el.id=s.anchor;
-    var h='<section class="eb-sec" data-sec="'+esc(s.type)+'"><h2>'+esc(s.title)+'</h2><p class="eb-sec-sub">'+esc(s.sub)+'</p><div class="eb-grid">'+
-      P.filter(function(p){return p.type===s.type}).map(card).join('')+'</div></section>';
-    if(s===secs[secs.length-1]&&D.contactEmail) h+='<p class="eb-foot">Questions about an order? Email <a href="mailto:'+esc(D.contactEmail)+'">'+esc(D.contactEmail)+'</a></p>';
-    el.innerHTML=h;
+    el.innerHTML=secHTML(s,false)+(s===secs[secs.length-1]?footHTML():'');
   });
 
   var modal=document.createElement('div');
@@ -92,7 +109,10 @@ function render(D){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden) close()});
   if(location.hash){
     var id=decodeURIComponent(location.hash.slice(1));
-    if(byId[id]) open(id); else { var t=document.getElementById(id); if(t) t.scrollIntoView(); }
+    if(byId[id]) open(id);
+    else { var all=document.querySelector('.jx-eb[data-eb-part="all"]');
+      if(all&&all.__ebShow&&secs.some(function(x){return x.anchor===id})){ all.__ebShow(id); all.querySelector('.eb-filter').scrollIntoView(); }
+      else { var t=document.getElementById(id); if(t) t.scrollIntoView(); } }
   }
 }
 
