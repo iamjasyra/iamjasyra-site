@@ -1,0 +1,106 @@
+/* IAMJASYRA Ebooks & Guides page
+   Loaded by the Kajabi snippets. Content (prices, links, copy, images) lives in products.json.
+   Kajabi placeholders: <div class="jx-eb" data-eb-part="header|bundle|ebook|free"></div>
+   Links: /ebooks#bundles, #ebooks, #free-guides jump to a section; /ebooks#<product id> opens its details. */
+(function(){
+var me=document.currentScript||document.querySelector('script[src*="ebooks.js"]');
+var BASE=me?me.src.replace(/[^\/]*$/,''):'';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function abs(u){return /^https?:\/\//.test(u||'')?u:BASE+(u||'')}
+
+function render(D){
+  var P=D.products||[], byId={};
+  P.forEach(function(p){byId[p.id]=p});
+  function value(p){return (p.includes||[]).reduce(function(t,id){return t+(byId[id]?byId[id].price:0)},0)}
+  function priceHTML(p){
+    if(p.type==='free') return '<div class="eb-price"><span class="eb-now">Free</span></div>';
+    var v=value(p), h='<div class="eb-price"><span class="eb-now">$'+esc(p.price)+'</span>';
+    if(v>p.price) h+='<span class="eb-was">$'+v+'</span><span class="eb-save">Save $'+(v-p.price)+'</span>';
+    return h+'</div>';
+  }
+  function btnHTML(p){
+    var label=p.type==='free'?'Get it free':'Buy now';
+    var cls='eb-btn'+(p.type==='free'?' ghost':'')+(p.link?'':' todo');
+    return '<a class="'+cls+'" href="'+esc(p.link||'#')+'"'+(p.link?'':' onclick="return false"')+'>'+label+'</a>';
+  }
+  function meta(p){
+    if(p.type==='bundle') return (p.includes||[]).length+' guides';
+    return p.pages||(p.type==='free'?'Free download':'');
+  }
+  function card(p){
+    var badge=p.badge?'<span class="eb-badge'+(p.badge==='New'?' mint':'')+'">'+esc(p.badge)+'</span>':'';
+    return '<article class="eb-card">'+badge+
+      '<button class="eb-open" data-eb-id="'+esc(p.id)+'" aria-label="See details for '+esc(p.title)+'"><img loading="lazy" src="'+esc(abs(p.img))+'" alt="'+esc(p.title)+' cover"></button>'+
+      '<div class="eb-info"><span class="eb-meta">'+esc(meta(p))+'</span>'+
+      '<button class="eb-open" data-eb-id="'+esc(p.id)+'"><h3>'+esc(p.title)+'</h3></button>'+
+      '<p class="eb-desc">'+esc(p.desc)+'</p>'+priceHTML(p)+btnHTML(p)+'</div></article>';
+  }
+
+  var H=D.header||{}, secs=D.sections||[];
+  document.querySelectorAll('.jx-eb[data-eb-part]').forEach(function(el){
+    var part=el.getAttribute('data-eb-part');
+    if(part==='header'){
+      el.innerHTML='<header class="eb-head"><p class="eb-kicker">'+esc(H.kicker)+'</p><h1>'+esc(H.title)+'</h1><p class="eb-intro">'+esc(H.intro)+'</p>'+
+        '<nav class="eb-tabs" aria-label="Jump to a section">'+secs.map(function(s){return '<a href="#'+esc(s.anchor)+'">'+esc(s.title)+'</a>'}).join('')+'</nav></header>';
+      return;
+    }
+    var s=secs.filter(function(x){return x.type===part})[0]; if(!s) return;
+    if(!el.id) el.id=s.anchor;
+    var h='<section class="eb-sec" data-sec="'+esc(s.type)+'"><h2>'+esc(s.title)+'</h2><p class="eb-sec-sub">'+esc(s.sub)+'</p><div class="eb-grid">'+
+      P.filter(function(p){return p.type===s.type}).map(card).join('')+'</div></section>';
+    if(s===secs[secs.length-1]&&D.contactEmail) h+='<p class="eb-foot">Questions about an order? Email <a href="mailto:'+esc(D.contactEmail)+'">'+esc(D.contactEmail)+'</a></p>';
+    el.innerHTML=h;
+  });
+
+  var modal=document.createElement('div');
+  modal.className='jx-eb eb-modal'; modal.hidden=true;
+  modal.innerHTML='<div class="eb-backdrop" data-eb-close></div><div class="eb-dialog" role="dialog" aria-modal="true" aria-labelledby="eb-m-title">'+
+    '<button class="eb-x" data-eb-close aria-label="Close">&times;</button><div class="eb-m-img"><img alt=""></div><div class="eb-m-body"></div></div>';
+  document.body.appendChild(modal);
+  var body=modal.querySelector('.eb-m-body'), mimg=modal.querySelector('.eb-m-img img'), lastFocus;
+
+  function open(id){
+    var p=byId[id]; if(!p) return;
+    lastFocus=document.activeElement;
+    mimg.src=abs(p.img); mimg.alt=p.title+' cover';
+    var h='<span class="eb-meta">'+esc(meta(p))+'</span><h3 id="eb-m-title">'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>';
+    if(p.inside) h+='<div class="eb-m-label">What\u2019s inside</div><ul>'+p.inside.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+    if(p.includes){
+      h+='<div class="eb-m-label">Included in this bundle</div><div class="eb-incl">'+p.includes.map(function(i){var e=byId[i];return e?
+        '<a href="#'+esc(e.id)+'" data-eb-id="'+esc(e.id)+'"><img src="'+esc(abs(e.img))+'" alt="">'+esc(e.title)+' <span class="p">'+esc(e.pages||'')+' \u00b7 $'+esc(e.price)+'</span></a>':''}).join('')+'</div>';
+    }
+    if(p.type==='ebook'){
+      var b=P.filter(function(x){return x.type==='bundle'&&(x.includes||[]).indexOf(p.id)>-1}).sort(function(a,c){return (value(c)-c.price)-(value(a)-a.price)})[0];
+      if(b) h+='<p class="eb-m-label" style="color:var(--jx-muted)">Also in the <a href="#'+esc(b.id)+'" data-eb-id="'+esc(b.id)+'" style="color:var(--jx-mint)">'+esc(b.title)+'</a></p>';
+    }
+    h+=priceHTML(p)+btnHTML(p);
+    body.innerHTML=h; modal.hidden=false; document.body.style.overflow='hidden';
+    try{ if(location.hash!=='#'+id) history.replaceState(null,'','#'+id) }catch(e){}
+    modal.querySelector('.eb-x').focus();
+  }
+  function close(){
+    modal.hidden=true; document.body.style.overflow='';
+    try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){}
+    if(lastFocus) lastFocus.focus();
+  }
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-eb-id]');
+    if(o){e.preventDefault();open(o.getAttribute('data-eb-id'));return}
+    if(e.target.closest('[data-eb-close]')) close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden) close()});
+  if(location.hash){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(byId[id]) open(id); else { var t=document.getElementById(id); if(t) t.scrollIntoView(); }
+  }
+}
+
+function boot(){
+  if(window.__jxEbBooted) return; window.__jxEbBooted=true;
+  fetch(BASE+'products.json?v='+Math.floor(Date.now()/60000))
+    .then(function(r){return r.json()}).then(render)
+    .catch(function(e){console.error('Ebooks: could not load products.json',e)});
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();

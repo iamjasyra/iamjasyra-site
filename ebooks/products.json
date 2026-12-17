@@ -1,0 +1,240 @@
+{
+  "header": {
+    "kicker": "IAMJASYRA SHOP",
+    "title": "Ebooks & Guides",
+    "intro": "These are the guides I wish I had when I started swapping out toxins in our home. Each one is a digital PDF you can read on your phone or print, with the products I actually use and where to find them."
+  },
+  "sections": [
+    {
+      "type": "bundle",
+      "anchor": "bundles",
+      "title": "Bundles",
+      "sub": "Get more than one guide for less than buying them separately."
+    },
+    {
+      "type": "ebook",
+      "anchor": "ebooks",
+      "title": "Ebooks",
+      "sub": "Each guide on its own."
+    },
+    {
+      "type": "free",
+      "anchor": "free-guides",
+      "title": "Free guides",
+      "sub": "Enter your email and I’ll send it to you."
+    }
+  ],
+  "contactEmail": "Jasyra@iamjasyra.com",
+  "products": [
+    {
+      "id": "ultimate-bundle",
+      "type": "bundle",
+      "title": "Ultimate Non-Toxic Bundle",
+      "price": 90,
+      "badge": "Best value",
+      "img": "img/ultimate-bundle.jpg",
+      "link": "",
+      "includes": [
+        "natural-remedies",
+        "food-swap-guide",
+        "personal-care",
+        "non-toxic-home"
+      ],
+      "desc": "All four of my main guides: natural remedies, food swaps, personal care and the home."
+    },
+    {
+      "id": "lifestyle-bundle",
+      "type": "bundle",
+      "title": "Lifestyle Guides Bundle",
+      "price": 65,
+      "img": "img/lifestyle-bundle.jpg",
+      "link": "",
+      "includes": [
+        "food-swap-guide",
+        "natural-remedies",
+        "non-toxic-home"
+      ],
+      "desc": "Food swaps, natural remedies and a non-toxic home in one bundle."
+    },
+    {
+      "id": "starter-bundle",
+      "type": "bundle",
+      "title": "Non-Toxic Starter Bundle",
+      "price": 60,
+      "img": "img/starter-bundle.jpg",
+      "link": "",
+      "includes": [
+        "food-swap-guide",
+        "natural-remedies"
+      ],
+      "desc": "The two guides I recommend starting with: food swaps and natural remedies."
+    },
+    {
+      "id": "clean-eating-bundle",
+      "type": "bundle",
+      "title": "Clean Eating Bundle",
+      "price": 35,
+      "img": "img/clean-eating-bundle.jpg",
+      "link": "",
+      "includes": [
+        "food-swap-guide",
+        "gluten-free"
+      ],
+      "desc": "The Food Swap Guide and the Gluten Free Handbook together."
+    },
+    {
+      "id": "natural-remedies",
+      "type": "ebook",
+      "title": "Natural Remedies Handbook",
+      "price": 40,
+      "pages": "150+ pages",
+      "badge": "Most popular",
+      "img": "img/natural-remedies.jpg",
+      "link": "",
+      "desc": "Natural options for common kids’ illnesses, first aid, personal care, and pregnancy and postpartum, organized by symptom.",
+      "inside": [
+        "Infant and child medicine alternatives",
+        "General first aid",
+        "Personal care",
+        "Pregnancy and postpartum"
+      ]
+    },
+    {
+      "id": "food-swap-guide",
+      "type": "ebook",
+      "title": "Food Swap Guide",
+      "price": 25,
+      "pages": "100+ pages",
+      "img": "img/food-swap-guide.jpg",
+      "link": "",
+      "desc": "Cleaner swaps for the foods you already buy, plus quick meals, easy recipes and shopping tips.",
+      "inside": [
+        "Ingredient swaps",
+        "Fast meal options",
+        "Easy recipes",
+        "Cooking and shopping tips"
+      ]
+    },
+    {
+      "id": "personal-care",
+      "type": "ebook",
+      "title": "Non-Toxic Personal Care",
+      "price": 25,
+      "pages": "70+ pages",
+      "img": "img/personal-care.jpg",
+      "link": "",
+      "desc": "How to choose safer personal care products, with my swaps and the ingredients to watch for.",
+      "inside": [
+        "Clean product swaps",
+        "Ingredient red flags",
+        "Shopping tips"
+      ]
+    },
+    {
+      "id": "non-toxic-home",
+      "type": "ebook",
+      "title": "Non-Toxic Home",
+      "price": 25,
+      "pages": "50+ pages",
+      "img": "img/non-toxic-home.jpg",
+      "link": "",
+      "desc": "Safer products for every room, with DIY cleaning recipes and the brands I use.",
+      "inside": [
+        "Ingredient swaps",
+        "Product recommendations",
+        "DIY recipes",
+        "Shopping tips"
+      ]
+    },
+    {
+      "id": "non-toxic-school",
+      "type": "ebook",
+      "title": "Non-Toxic School",
+      "price": 25,
+      "pages": "35+ pages",
+      "img": "img/non-toxic-school.jpg",
+      "link": "",
+      "desc": "School supplies, backpacks, lunch gear and snacks I feel good about sending with my kids.",
+      "inside": [
+        "School supplies",
+        "Lunch gear",
+        "Snacks",
+        "Discount codes"
+      ]
+    },
+    {
+      "id": "gluten-free",
+      "type": "ebook",
+      "title": "Gluten Free Handbook",
+      "price": 15,
+      "pages": "25+ pages",
+      "img": "img/gluten-free.jpg",
+      "link": "",
+      "desc": "Gluten free pantry swaps, bread and pasta options, treats, and where to shop for them.",
+      "inside": [
+        "Pantry swaps",
+        "Bread and pasta alternatives",
+        "Treats",
+        "Discount codes"
+      ]
+    },
+    {
+      "id": "costco-swaps",
+      "type": "free",
+      "title": "Costco Swaps",
+      "img": "img/costco-swaps.jpg",
+      "link": "",
+      "desc": "Cleaner picks at Costco: food, snacks, baby brands, cookware and water bottles."
+    },
+    {
+      "id": "aldi-swaps",
+      "type": "free",
+      "title": "Aldi Swaps",
+      "pages": "10 pages",
+      "img": "img/aldi-swaps.jpg",
+      "link": "",
+      "desc": "100+ swaps you can find at Aldi without spending more."
+    },
+    {
+      "id": "sams-club-swaps",
+      "type": "free",
+      "title": "Sam’s Club Swaps",
+      "img": "img/sams-club-swaps.jpg",
+      "link": "",
+      "desc": "Food, cleaning, baby and household picks at Sam’s Club."
+    },
+    {
+      "id": "thrive-market-swaps",
+      "type": "free",
+      "title": "Thrive Market Swaps",
+      "img": "img/thrive-market-swaps.jpg",
+      "link": "",
+      "desc": "What to buy at Thrive Market across food, drinks, household, baby and pet."
+    },
+    {
+      "id": "ingredients-to-avoid",
+      "type": "free",
+      "title": "Ingredients to Avoid",
+      "img": "img/ingredients-to-avoid.jpg",
+      "link": "",
+      "desc": "The preservatives, dyes and other ingredients I look out for, and what to buy instead."
+    },
+    {
+      "id": "holiday-gift-guide-2026",
+      "type": "free",
+      "title": "2026 Holiday Gift Guide",
+      "badge": "New",
+      "img": "img/holiday-gift-guide-2026.jpg",
+      "link": "",
+      "desc": "Non-toxic gift ideas for the home, beauty, kids and wellness."
+    },
+    {
+      "id": "labor-hospital-checklist",
+      "type": "free",
+      "title": "Labor Hospital Checklist",
+      "img": "img/labor-hospital-checklist.jpg",
+      "link": "",
+      "desc": "What to pack for labor, postpartum and baby."
+    }
+  ]
+}

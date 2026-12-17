@@ -1,0 +1,17 @@
+IAMJASYRA Ebooks page: Kajabi snippets
+Paste each one into its own Custom Code block, top to bottom on the /ebooks page.
+Everything else (covers, prices, links, wording) lives in ebooks/products.json on GitHub.
+
+=== SECTION 1: header (also loads the styles and code) ===
+<link rel="stylesheet" href="https://iamjasyra.github.io/iamjasyra-site/ebooks/ebooks.css">
+<div class="jx-eb" data-eb-part="header"></div>
+<script src="https://iamjasyra.github.io/iamjasyra-site/ebooks/ebooks.js" defer></script>
+
+=== SECTION 2: bundles ===
+<div class="jx-eb" data-eb-part="bundle"></div>
+
+=== SECTION 3: ebooks ===
+<div class="jx-eb" data-eb-part="ebook"></div>
+
+=== SECTION 4: free guides ===
+<div class="jx-eb" data-eb-part="free"></div>
