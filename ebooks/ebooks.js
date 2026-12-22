@@ -147,6 +147,8 @@ function render(D){
 
 function boot(){
   if(window.__jxEbBooted) return; window.__jxEbBooted=true;
+  // Load a fresh copy of the stylesheet so CSS changes show up without waiting for the browser cache.
+  var l=document.createElement('link'); l.rel='stylesheet'; l.href=BASE+'ebooks.css?v='+Math.floor(Date.now()/60000); document.head.appendChild(l);
   fetch(BASE+'products.json?v='+Math.floor(Date.now()/60000))
     .then(function(r){return r.json()}).then(render)
     .catch(function(e){console.error('Ebooks: could not load products.json',e)});
