@@ -287,49 +287,58 @@
     },
     "items": [
       {
-        "name": "Amazon Store (USA)",
+        "name": "Amazon (USA)",
         "note": "My Amazon storefront",
-        "link": "https://urlgeni.us/amazon/Store_"
+        "link": "https://urlgeni.us/amazon/Store_",
+        "initial": "A"
       },
       {
-        "name": "Amazon Store (Canada)",
+        "name": "Amazon (Canada)",
         "note": "My Amazon storefront for Canada",
-        "link": "https://urlgeni.us/amazon/Canada_"
+        "link": "https://urlgeni.us/amazon/Canada_",
+        "initial": "CA"
       },
       {
         "name": "Target",
         "note": "My Target finds",
-        "link": "https://shopmy.us/collections/2723415"
+        "link": "https://shopmy.us/collections/2723415",
+        "initial": "T"
       },
       {
         "name": "Walmart",
         "note": "My Walmart finds",
-        "link": "https://shopmy.us/collections/6804356"
+        "link": "https://shopmy.us/collections/6804356",
+        "initial": "W"
       },
       {
-        "name": "LTK",
+        "name": "Like to Know It",
         "note": "Shop my LTK",
-        "link": "https://www.shopltk.com/explore/IAMJASYRA"
+        "link": "https://www.shopltk.com/explore/IAMJASYRA",
+        "initial": "L"
       },
       {
         "name": "Non-Toxic Sales",
         "note": "Clean brands on sale now",
-        "link": "https://shopmy.us/iamjasyra/sales"
+        "link": "https://shopmy.us/iamjasyra/sales",
+        "initial": "S"
       },
       {
         "name": "Meaningful Mantras",
         "note": "My collab",
-        "link": "https://www.shareasale.com/r.cfm?b=2182520&u=3386858&m=133047"
+        "link": "https://www.shareasale.com/r.cfm?b=2182520&u=3386858&m=133047",
+        "initial": "M"
       },
       {
         "name": "She Hustles Planner",
         "note": "My planner",
-        "link": "https://urlgeni.us/amzn/g4LWZ"
+        "link": "https://urlgeni.us/amzn/g4LWZ",
+        "initial": "P"
       },
       {
         "name": "Apparel",
         "note": "IAMJASYRA merch",
-        "link": "https://iamjasyra.com/collections/merch"
+        "link": "https://iamjasyra.com/collections/merch",
+        "initial": "IJ"
       }
     ]
   },

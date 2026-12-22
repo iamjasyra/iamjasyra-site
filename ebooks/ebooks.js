@@ -53,10 +53,10 @@ function render(D){
   var S=D.stores, TP=D.topics||[], PR=D.promo;
   function storesHTML(){
     if(!S||!(S.items||[]).length) return '';
-    return '<section class="eb-stores"><div class="eb-stores-head"><h2>'+esc(S.title)+'</h2>'+
-      (S.more?'<a href="'+esc(S.more.link)+'">'+esc(S.more.label)+'</a>':'')+'</div><div class="eb-stores-grid">'+
-      S.items.map(function(s){return '<a class="eb-store" href="'+esc(s.link||'#')+'" target="_blank" rel="noopener sponsored"><b>'+esc(s.name)+'</b><span>'+esc(s.note||'')+'</span></a>'}).join('')+
-      '</div></section>';
+    var arrow='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+    return '<section class="eb-stores"><h2>'+esc(S.title)+'</h2><div class="eb-chips">'+
+      S.items.map(function(s){return '<a class="eb-chip" href="'+esc(s.link||'#')+'" target="_blank" rel="noopener sponsored"><span class="eb-ini" aria-hidden="true">'+esc(s.initial||String(s.name).charAt(0))+'</span>'+esc(s.name)+arrow+'</a>'}).join('')+
+      (S.more?'<a class="eb-stores-more" href="'+esc(S.more.link)+'">'+esc(S.more.label)+'</a>':'')+'</div></section>';
   }
   function topicsHTML(){
     if(!TP.length) return '';
