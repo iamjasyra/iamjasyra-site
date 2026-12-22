@@ -43,7 +43,7 @@ function render(D){
 
   var H=D.header||{}, secs=D.sections||[];
   function headHTML(tabs){
-    return '<header class="eb-head"><p class="eb-kicker">'+esc(H.kicker)+'</p><h1>'+esc(H.title)+'</h1><p class="eb-intro">'+esc(H.intro)+'</p>'+(tabs?'':
+    return '<header class="eb-head">'+(H.kicker?'<p class="eb-kicker">'+esc(H.kicker)+'</p>':'')+'<h1>'+esc(H.title)+'</h1><p class="eb-intro">'+esc(H.intro)+'</p>'+(tabs?'':
       '<nav class="eb-tabs" aria-label="Jump to a section">'+secs.map(function(s){return '<a href="#'+esc(s.anchor)+'">'+esc(s.title)+'</a>'}).join('')+'</nav>')+'</header>';
   }
   function secHTML(s,withId){
