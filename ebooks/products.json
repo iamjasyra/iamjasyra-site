@@ -1,7 +1,7 @@
 {
   "header": {
-    "kicker": "IAMJASYRA SHOP",
-    "title": "Ebooks & Guides",
+    "kicker": "IAMJASYRA",
+    "title": "Shop",
     "intro": "These are the guides I wish I had when I started swapping out toxins in our home. Each one is a digital PDF you can read on your phone or print, with the products I actually use and where to find them."
   },
   "sections": [
@@ -97,6 +97,10 @@
         "General first aid",
         "Personal care",
         "Pregnancy and postpartum"
+      ],
+      "topics": [
+        "remedies",
+        "mom"
       ]
     },
     {
@@ -113,6 +117,10 @@
         "Fast meal options",
         "Easy recipes",
         "Cooking and shopping tips"
+      ],
+      "topics": [
+        "food",
+        "grocery"
       ]
     },
     {
@@ -128,6 +136,9 @@
         "Clean product swaps",
         "Ingredient red flags",
         "Shopping tips"
+      ],
+      "topics": [
+        "home"
       ]
     },
     {
@@ -144,6 +155,9 @@
         "Product recommendations",
         "DIY recipes",
         "Shopping tips"
+      ],
+      "topics": [
+        "home"
       ]
     },
     {
@@ -160,6 +174,9 @@
         "Lunch gear",
         "Snacks",
         "Discount codes"
+      ],
+      "topics": [
+        "mom"
       ]
     },
     {
@@ -176,6 +193,9 @@
         "Bread and pasta alternatives",
         "Treats",
         "Discount codes"
+      ],
+      "topics": [
+        "food"
       ]
     },
     {
@@ -184,7 +204,10 @@
       "title": "Costco Swaps",
       "img": "img/costco-swaps.jpg",
       "link": "",
-      "desc": "Cleaner picks at Costco: food, snacks, baby brands, cookware and water bottles."
+      "desc": "Cleaner picks at Costco: food, snacks, baby brands, cookware and water bottles.",
+      "topics": [
+        "grocery"
+      ]
     },
     {
       "id": "aldi-swaps",
@@ -193,7 +216,10 @@
       "pages": "10 pages",
       "img": "img/aldi-swaps.jpg",
       "link": "https://iamjasyra.mykajabi.com/offers/EhvN2s2N",
-      "desc": "100+ swaps you can find at Aldi without spending more."
+      "desc": "100+ swaps you can find at Aldi without spending more.",
+      "topics": [
+        "grocery"
+      ]
     },
     {
       "id": "sams-club-swaps",
@@ -201,7 +227,10 @@
       "title": "Sam’s Club Swaps",
       "img": "img/sams-club-swaps.jpg",
       "link": "",
-      "desc": "Food, cleaning, baby and household picks at Sam’s Club."
+      "desc": "Food, cleaning, baby and household picks at Sam’s Club.",
+      "topics": [
+        "grocery"
+      ]
     },
     {
       "id": "thrive-market-swaps",
@@ -209,7 +238,10 @@
       "title": "Thrive Market Swaps",
       "img": "img/thrive-market-swaps.jpg",
       "link": "",
-      "desc": "What to buy at Thrive Market across food, drinks, household, baby and pet."
+      "desc": "What to buy at Thrive Market across food, drinks, household, baby and pet.",
+      "topics": [
+        "grocery"
+      ]
     },
     {
       "id": "ingredients-to-avoid",
@@ -217,7 +249,11 @@
       "title": "Ingredients to Avoid",
       "img": "img/ingredients-to-avoid.jpg",
       "link": "",
-      "desc": "The preservatives, dyes and other ingredients I look out for, and what to buy instead."
+      "desc": "The preservatives, dyes and other ingredients I look out for, and what to buy instead.",
+      "topics": [
+        "food",
+        "home"
+      ]
     },
     {
       "id": "holiday-gift-guide-2026",
@@ -226,7 +262,10 @@
       "badge": "New",
       "img": "img/holiday-gift-guide-2026.jpg",
       "link": "",
-      "desc": "Non-toxic gift ideas for the home, beauty, kids and wellness."
+      "desc": "Non-toxic gift ideas for the home, beauty, kids and wellness.",
+      "topics": [
+        "seasonal"
+      ]
     },
     {
       "id": "labor-hospital-checklist",
@@ -234,7 +273,96 @@
       "title": "Labor Hospital Checklist",
       "img": "img/labor-hospital-checklist.jpg",
       "link": "https://iamjasyra.mykajabi.com/offers/vLs53p2n",
-      "desc": "What to pack for labor, postpartum and baby."
+      "desc": "What to pack for labor, postpartum and baby.",
+      "topics": [
+        "mom"
+      ]
     }
-  ]
+  ],
+  "stores": {
+    "title": "Shop my favorites",
+    "more": {
+      "label": "See all discount codes",
+      "link": "/discount-codes"
+    },
+    "items": [
+      {
+        "name": "Amazon Store (USA)",
+        "note": "My Amazon storefront",
+        "link": "https://urlgeni.us/amazon/Store_"
+      },
+      {
+        "name": "Amazon Store (Canada)",
+        "note": "My Amazon storefront for Canada",
+        "link": "https://urlgeni.us/amazon/Canada_"
+      },
+      {
+        "name": "Target",
+        "note": "My Target finds",
+        "link": "https://shopmy.us/collections/2723415"
+      },
+      {
+        "name": "Walmart",
+        "note": "My Walmart finds",
+        "link": "https://shopmy.us/collections/6804356"
+      },
+      {
+        "name": "LTK",
+        "note": "Shop my LTK",
+        "link": "https://www.shopltk.com/explore/IAMJASYRA"
+      },
+      {
+        "name": "Non-Toxic Sales",
+        "note": "Clean brands on sale now",
+        "link": "https://shopmy.us/iamjasyra/sales"
+      },
+      {
+        "name": "Meaningful Mantras",
+        "note": "My collab",
+        "link": "https://www.shareasale.com/r.cfm?b=2182520&u=3386858&m=133047"
+      },
+      {
+        "name": "She Hustles Planner",
+        "note": "My planner",
+        "link": "https://urlgeni.us/amzn/g4LWZ"
+      },
+      {
+        "name": "Apparel",
+        "note": "IAMJASYRA merch",
+        "link": "https://iamjasyra.com/collections/merch"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "grocery",
+      "label": "Grocery swaps"
+    },
+    {
+      "id": "food",
+      "label": "Food"
+    },
+    {
+      "id": "home",
+      "label": "Home & body"
+    },
+    {
+      "id": "mom",
+      "label": "Mom & kids"
+    },
+    {
+      "id": "remedies",
+      "label": "Natural remedies"
+    },
+    {
+      "id": "seasonal",
+      "label": "Seasonal"
+    }
+  ],
+  "promo": {
+    "title": "Looking for clean restaurants?",
+    "text": "Jasyra Approved Eats: my list of spots that cook with real fats, by city and on a map.",
+    "button": "See the finder",
+    "link": "/restaurant-finder"
+  }
 }

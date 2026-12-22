@@ -13,6 +13,9 @@ function abs(u){return /^https?:\/\//.test(u||'')?u:BASE+(u||'')}
 function render(D){
   var P=D.products||[], byId={};
   P.forEach(function(p){byId[p.id]=p});
+  // A bundle's topics are the topics of the guides inside it, unless it lists its own.
+  P.forEach(function(p){ if(p.type==='bundle'&&!p.topics){ var t={};
+    (p.includes||[]).forEach(function(id){(byId[id]&&byId[id].topics||[]).forEach(function(x){t[x]=1})}); p.topics=Object.keys(t); } });
   function value(p){return (p.includes||[]).reduce(function(t,id){return t+(byId[id]?byId[id].price:0)},0)}
   function priceHTML(p){
     if(p.type==='free') return '<div class="eb-price"><span class="eb-now">Free</span></div>';
@@ -31,7 +34,7 @@ function render(D){
   }
   function card(p){
     var badge=p.badge?'<span class="eb-badge'+(p.badge==='New'?' mint':'')+'">'+esc(p.badge)+'</span>':'';
-    return '<article class="eb-card">'+badge+
+    return '<article class="eb-card" data-eb-topics="'+esc((p.topics||[]).join(' '))+'">'+badge+
       '<button class="eb-open" data-eb-id="'+esc(p.id)+'" aria-label="See details for '+esc(p.title)+'"><img loading="lazy" src="'+esc(abs(p.img))+'" alt="'+esc(p.title)+' cover"></button>'+
       '<div class="eb-info"><span class="eb-meta">'+esc(meta(p))+'</span>'+
       '<button class="eb-open" data-eb-id="'+esc(p.id)+'"><h3>'+esc(p.title)+'</h3></button>'+
@@ -47,20 +50,46 @@ function render(D){
     return '<section class="eb-sec" data-sec="'+esc(s.type)+'"'+(withId?' id="'+esc(s.anchor)+'"':'')+'><h2>'+esc(s.title)+'</h2><p class="eb-sec-sub">'+esc(s.sub)+'</p><div class="eb-grid">'+
       P.filter(function(p){return p.type===s.type}).map(card).join('')+'</div></section>';
   }
+  var S=D.stores, TP=D.topics||[], PR=D.promo;
+  function storesHTML(){
+    if(!S||!(S.items||[]).length) return '';
+    return '<section class="eb-stores"><div class="eb-stores-head"><h2>'+esc(S.title)+'</h2>'+
+      (S.more?'<a href="'+esc(S.more.link)+'">'+esc(S.more.label)+'</a>':'')+'</div><div class="eb-stores-grid">'+
+      S.items.map(function(s){return '<a class="eb-store" href="'+esc(s.link||'#')+'" target="_blank" rel="noopener sponsored"><b>'+esc(s.name)+'</b><span>'+esc(s.note||'')+'</span></a>'}).join('')+
+      '</div></section>';
+  }
+  function topicsHTML(){
+    if(!TP.length) return '';
+    return '<div class="eb-topics" role="group" aria-label="Filter by topic"><span class="eb-topics-l">Topic</span><button type="button" data-eb-topic="all" aria-pressed="true">All topics</button>'+
+      TP.map(function(t){return '<button type="button" data-eb-topic="'+esc(t.id)+'" aria-pressed="false">'+esc(t.label)+'</button>'}).join('')+'</div>';
+  }
+  function promoHTML(){
+    return PR?'<section class="eb-promo"><div><p class="eb-promo-t">'+esc(PR.title)+'</p><p class="eb-promo-x">'+esc(PR.text)+'</p></div><a class="eb-btn" href="'+esc(PR.link)+'">'+esc(PR.button)+'</a></section>':'';
+  }
   function footHTML(){return D.contactEmail?'<p class="eb-foot">Questions about an order? Email <a href="mailto:'+esc(D.contactEmail)+'">'+esc(D.contactEmail)+'</a></p>':''}
   document.querySelectorAll('.jx-eb[data-eb-part]').forEach(function(el){
     var part=el.getAttribute('data-eb-part');
     if(part==='all'){
-      el.innerHTML=headHTML(true)+
-        '<nav class="eb-tabs eb-filter" role="tablist" aria-label="Filter guides"><button role="tab" data-eb-show="all" aria-selected="true">All</button>'+
-        secs.map(function(s){return '<button role="tab" data-eb-show="'+esc(s.anchor)+'" aria-selected="false">'+esc(s.title)+'</button>'}).join('')+'</nav>'+
-        secs.map(function(s){return secHTML(s,true)}).join('')+footHTML();
-      var btns=el.querySelectorAll('[data-eb-show]');
-      var show=function(k){
-        btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-eb-show')===k)});
-        secs.forEach(function(s){var x=el.querySelector('#'+s.anchor); if(x) x.hidden=!(k==='all'||k===s.anchor)});
+      el.innerHTML=headHTML(true)+storesHTML()+
+        '<div class="eb-filter"><nav class="eb-tabs" role="tablist" aria-label="Filter guides"><button role="tab" data-eb-show="all" aria-selected="true">All</button>'+
+        secs.map(function(s){return '<button role="tab" data-eb-show="'+esc(s.anchor)+'" aria-selected="false">'+esc(s.title)+'</button>'}).join('')+'</nav>'+topicsHTML()+'</div>'+
+        secs.map(function(s){return secHTML(s,true)}).join('')+
+        '<p class="eb-empty" hidden>Nothing matches that yet. Try another topic.</p>'+promoHTML()+footHTML();
+      var btns=el.querySelectorAll('[data-eb-show]'), tbtns=el.querySelectorAll('[data-eb-topic]'), cur={sec:'all',topic:'all'};
+      var apply=function(){
+        btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-eb-show')===cur.sec)});
+        tbtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-eb-topic')===cur.topic)});
+        var any=false;
+        secs.forEach(function(s){var x=el.querySelector('#'+s.anchor); if(!x) return;
+          var n=0; x.querySelectorAll('.eb-card').forEach(function(c){
+            var ok=cur.topic==='all'||(' '+c.getAttribute('data-eb-topics')+' ').indexOf(' '+cur.topic+' ')>-1; c.hidden=!ok; if(ok) n++; });
+          x.hidden=!((cur.sec==='all'||cur.sec===s.anchor)&&n>0); if(!x.hidden) any=true; });
+        el.querySelector('.eb-empty').hidden=any;
       };
-      btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-eb-show'));var t=el.querySelector('.eb-filter');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView()})});
+      var toFilter=function(){var t=el.querySelector('.eb-filter');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView()};
+      var show=function(k){cur.sec=k;apply()};
+      btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-eb-show'));toFilter()})});
+      tbtns.forEach(function(b){b.addEventListener('click',function(){cur.topic=b.getAttribute('data-eb-topic');apply();toFilter()})});
       el.__ebShow=show;
       return;
     }
